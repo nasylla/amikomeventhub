@@ -34,7 +34,7 @@
                 class="absolute -bottom-10 -right-10 w-64 h-64 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000">
             </div>
             <img src="assets/concert.png" alt="Concert"
-                class="rounded-[2rem] shadow-2xl relative z-10 w-full object-cover aspect-[4/5] object-center">
+                class="rounded-4xl shadow-2xl relative z-10 w-full object-cover aspect-4/5 object-center">
 
             <div class="absolute -bottom-6 -left-6 glass p-6 rounded-2xl shadow-xl z-20 border border-white">
                 <div class="flex items-center gap-4">
@@ -54,17 +54,77 @@
     </section>
 
     <!-- Blok Navigasi Filter Kategori -->
-   <div class="mb-8 flex gap-4 justify-center">
+   <div class="mb-10 flex flex-wrap gap-4 justify-center px-6">
         <!-- Rujukan awal navigasi bebas bawaan -->
-        <a href="/" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded text-black transition">Semua Kategori</a>
+        <a href="/" class="px-4 py-2 rounded text-black transition {{ $selectedCategory === '' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-gray-200 hover:bg-gray-300' }}">Semua Kategori</a>
         <!-- Melakukan iterasi nama Tab Kategori dinamis saat jumlah data bertambah  -->
         @foreach($categories as $cat)
             <a href="/?category={{ $cat->slug }}" 
-               class="px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 rounded shadow-sm transition">
+               class="px-4 py-2 rounded shadow-sm transition {{ $selectedCategory === $cat->slug ? 'bg-indigo-600 text-white' : 'bg-indigo-100 hover:bg-indigo-200 text-indigo-700' }}">
                 {{ $cat->name }}
             </a>
         @endforeach
    </div> 
+
+    <!-- Categories Highlight -->
+    <section class="max-w-7xl mx-auto px-6 py-10">
+        <div class="flex items-end justify-between gap-6 mb-8">
+            <div>
+                <p class="text-sm font-bold uppercase tracking-widest text-indigo-600 mb-2">Kategori Platform</p>
+                <h2 class="text-3xl font-extrabold text-slate-900">List kategori di AmikomEventHub</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @forelse($featuredCategories as $cat)
+                <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 hover:shadow-xl transition">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-lg">
+                            {{ strtoupper(substr($cat->name, 0, 2)) }}
+                        </div>
+                        <div>
+                            <p class="text-lg font-bold text-slate-900">{{ $cat->name }}</p>
+                            <p class="text-sm text-slate-500">Kategori event pada platform</p>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-span-full text-center text-slate-500 py-10">Belum ada kategori.</div>
+            @endforelse
+        </div>
+    </section>
+
+    <!-- Partner Grid -->
+    <section class="max-w-7xl mx-auto px-6 py-10">
+        <div class="flex items-end justify-between gap-6 mb-8">
+            <div>
+                <p class="text-sm font-bold uppercase tracking-widest text-indigo-600 mb-2">Partner Pendukung</p>
+                <h2 class="text-3xl font-extrabold text-slate-900">Mereka yang mendukung AmikomEventHub</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            @forelse($partners as $partner)
+                <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 hover:shadow-xl transition">
+                    <div class="flex flex-col items-center text-center gap-4">
+                        @if($partner->logo_url)
+                            <img src="{{ $partner->logo_url }}" alt="{{ $partner->name }}" class="w-20 h-20 object-contain rounded-2xl border bg-white p-3 shadow-sm">
+                        @else
+                            <div class="w-20 h-20 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-lg">
+                                {{ strtoupper(substr($partner->name, 0, 2)) }}
+                            </div>
+                        @endif
+                        <div>
+                            <p class="text-lg font-bold text-slate-900">{{ $partner->name }}</p>
+                            <p class="text-sm text-slate-500 break-all">{{ $partner->logo_url ?? 'Logo belum tersedia' }}</p>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-span-full text-center text-slate-500 py-10">Belum ada partner yang ditampilkan.</div>
+            @endforelse
+        </div>
+    </section>
 
     <!-- Events Grid -->
     <section id="events" class="max-w-7xl mx-auto px-6 py-20">
@@ -73,7 +133,7 @@
         @foreach($events as $event)
         <div
             class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden">
-            <div class="relative overflow-hidden aspect-[3/4]">
+            <div class="relative overflow-hidden aspect-3/4">
                 <img src="https://placehold.co/200x600" alt="{{ $event->title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                 <div
                     class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-lg text-xs font-bold uppercase text-indigo-600">
@@ -96,6 +156,7 @@
             </div>
         </div>
         @endforeach
+    </div>
     </section>
 
 
